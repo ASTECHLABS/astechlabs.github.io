@@ -4,36 +4,149 @@
     <meta name="google-site-verification" content="mC15zX9PHwoxsbTZ_S5FSQaqCdrCESRf-CCP4fUdhTo" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AS Tech Labs - App & Web Development</title>
+    <meta name="description" content="AS Tech Labs builds Android apps and custom websites. Find PDF Reader on Google Play and join the App Testing Google Group.">
+    <title>AS Tech Labs - App &amp; Web Development</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f7f9; color: #333; text-align: center; }
-        header { background: #1a73e8; color: white; padding: 50px 20px; }
-        h1 { margin: 0; font-size: 2.5em; }
-        p { font-size: 1.1em; max-width: 600px; margin: 15px auto; line-height: 1.6; }
-        .section { padding: 40px 20px; }
-        .card { background: white; max-width: 500px; margin: 15px auto; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        footer { background: #222; color: #aaa; padding: 20px; font-size: 0.9em; margin-top: 40px; }
-        a { color: #1a73e8; text-decoration: none; }
+        :root {
+            color-scheme: light;
+            --ink: #12213b;
+            --muted: #4d5e76;
+            --blue: #1856ca;
+            --blue-hover: #1346a7;
+            --gutter: clamp(18px, 5vw, 64px);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+            background: #f5f8fd;
+            color: var(--ink);
+            font: 1rem/1.6 "Segoe UI", system-ui, sans-serif;
+        }
+        .container {
+            width: min(100% - var(--gutter) * 2, 70rem);
+            margin-inline: auto;
+        }
+        .hero {
+            color: white;
+            background:
+                radial-gradient(ellipse at 92% 0%, #2871d4 0%, transparent 64%),
+                linear-gradient(125deg, #081b43, #133d89);
+        }
+        .hero .container { padding-block: clamp(46px, 8vw, 108px); }
+        h1, h2, p { margin: 0; }
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 750;
+            line-height: 1.04;
+            letter-spacing: -0.055em;
+        }
+        .hero p {
+            max-width: 34rem;
+            margin-top: 16px;
+            color: #e0edff;
+            font-size: clamp(1.05rem, 2.7vw, 1.5rem);
+        }
+        main { flex: 1; padding-block: clamp(30px, 5vw, 62px); }
+        h2 {
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+        }
+        main p { margin-top: 10px; color: var(--muted); }
+        .intro p { max-width: 42rem; }
+        .cards {
+            display: grid;
+            gap: clamp(14px, 2.5vw, 24px);
+            margin-top: clamp(20px, 4vw, 34px);
+        }
+        .card {
+            min-width: 0;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid #dbe5f3;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 6px 24px #1128570b;
+        }
+        .testing-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 24px;
+            background: #eaf2ff;
+            border-color: #cfdef7;
+        }
+        a {
+            color: var(--blue);
+            text-underline-offset: 0.2em;
+            overflow-wrap: anywhere;
+        }
+        a:hover { color: var(--blue-hover); }
+        a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+        .group-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            max-width: 100%;
+            padding: 10px 16px;
+            border-radius: 9px;
+            background: var(--blue);
+            color: white;
+            font-weight: 650;
+            text-align: center;
+            text-decoration: none;
+        }
+        .group-button:hover { background: var(--blue-hover); color: white; }
+        .app-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+        footer {
+            padding-block: 20px;
+            border-top: 1px solid #dbe5f3;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 48rem) {
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .testing-card { grid-column: 1 / -1; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1>AS Tech Labs</h1>
-        <p>Innovative Android Applications & Modern Web Solutions</p>
+    <header class="hero">
+        <div class="container">
+            <h1>AS Tech Labs</h1>
+            <p>Android apps and custom websites</p>
+        </div>
     </header>
-    <div class="section">
-        <div class="card">
+    <main class="container">
+        <section class="intro">
             <h2>What We Do</h2>
-            <p>We build fast, reliable, and user-friendly mobile apps for Google Play Store and custom websites for businesses.</p>
+            <p>We build easy-to-use Android apps for Google Play and custom websites for businesses.</p>
+        </section>
+        <div class="cards">
+            <section class="card testing-card">
+                <h2>App Testing</h2>
+                <a class="group-button" href="https://groups.google.com/g/app-testing-as" target="_blank" rel="noopener">Join the App Testing Google Group <span aria-hidden="true">↗</span></a>
+            </section>
+            <section class="card">
+                <h2>Android Apps</h2>
+                <a class="app-link" href="https://play.google.com/store/apps/details?id=com.aspdf.reader" target="_blank" rel="noopener">PDF Reader on Google Play</a>
+            </section>
+            <section class="card">
+                <h2>Contact &amp; Support</h2>
+                <p>For app support or business inquiries, email <a href="mailto:astechlabs.dev@gmail.com">astechlabs.dev@gmail.com</a>.</p>
+                <p><a href="privacy-policy.html">Privacy Policy</a></p>
+            </section>
         </div>
-        <div class="card">
-            <h2>Contact & Support</h2>
-            <p>For app support or business inquiries, reach out to us anytime.</p>
-            <p><a href="privacy-policy.html">Privacy Policy</a></p>
-        </div>
-    </div>
+    </main>
     <footer>
-        &copy; 2026 AS Tech Labs. All rights reserved.
+        <div class="container">&copy; 2026 AS Tech Labs. All rights reserved.</div>
     </footer>
 </body>
 </html>
